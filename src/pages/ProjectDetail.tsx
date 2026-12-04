@@ -4,7 +4,6 @@ import { ArrowLeft, Wrench } from 'lucide-react';
 import { SectionLabel } from '@/components/Decor';
 
 const projects: Record<string, { name: string; code: string }> = {
-  'etl-pipeline': { name: 'ETL PIPELINE', code: 'ETL.SYS' },
   'data-warehouse': { name: 'DATA WAREHOUSE', code: 'WAREHOUSE.DB' },
 };
 

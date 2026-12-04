@@ -31,7 +31,8 @@ export default function Projects() {
 
       <div className="mt-20">
         {t.projects.items.map((p, i) => (
-          <motion.article
+          <MotionLink
+            to={`/projects/${p.slug}`}
             key={p.num}
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -66,7 +67,7 @@ export default function Projects() {
               </div>
             </div>
             <span className="absolute left-0 top-0 h-0 w-0.5 bg-lime transition-all duration-300 group-hover:h-full" />
-          </motion.article>
+          </MotionLink>
         ))}
       </div>
     </div>

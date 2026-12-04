@@ -2,6 +2,7 @@ import { motion } from 'framer-motion';
 import { ArrowUpRight } from 'lucide-react';
 import { useLang } from '@/i18n/LanguageContext';
 import { SectionLabel } from '@/components/Decor';
+import { Link } from 'react-router-dom';
 
 export default function Projects() {
   const { t } = useLang();

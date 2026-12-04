@@ -3,19 +3,19 @@ import { ArrowRight } from 'lucide-react';
 import { useLang } from '@/i18n/LanguageContext';
 import { SectionLabel } from '@/components/Decor';
 
-export default function Blog() {
+export default function Beyond() {
   const { t } = useLang();
 
   return (
     <div className="mx-auto max-w-7xl px-6 pb-28 pt-36 lg:px-10">
-      <SectionLabel>LOG.TXT</SectionLabel>
+      <SectionLabel>BEYOND.TXT</SectionLabel>
       <motion.h1
         initial={{ opacity: 0, y: 30 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.7 }}
         className="mt-6 font-grotesk text-4xl font-bold leading-tight tracking-tight text-cream md:text-6xl"
       >
-        {t.blog.title}
+        {t.beyond.title}
       </motion.h1>
       <motion.p
         initial={{ opacity: 0, y: 20 }}
@@ -23,11 +23,11 @@ export default function Blog() {
         transition={{ delay: 0.15, duration: 0.7 }}
         className="mt-6 max-w-2xl text-lg leading-relaxed text-cream/65"
       >
-        {t.blog.lead}
+        {t.beyond.lead}
       </motion.p>
 
       <div className="mt-20 grid gap-6 md:grid-cols-2">
-        {t.blog.items.map((post, i) => (
+        {t.beyond.items.map((post, i) => (
           <motion.article
             key={post.title}
             initial={{ opacity: 0, y: 30 }}
@@ -47,7 +47,7 @@ export default function Blog() {
               <p className="mt-4 leading-relaxed text-cream/65">{post.excerpt}</p>
             </div>
             <span className="mt-8 inline-flex items-center gap-2 font-mono text-[10px] tracking-[0.25em] text-lime">
-              {t.blog.readMore}
+              {t.beyond.readMore}
               <ArrowRight size={13} className="transition-transform duration-300 group-hover:translate-x-1" />
             </span>
           </motion.article>

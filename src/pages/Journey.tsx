@@ -2,19 +2,19 @@ import { motion } from 'framer-motion';
 import { useLang } from '@/i18n/LanguageContext';
 import { SectionLabel } from '@/components/Decor';
 
-export default function Experience() {
+export default function Journey() {
   const { t } = useLang();
 
   return (
     <div className="mx-auto max-w-7xl px-6 pb-28 pt-36 lg:px-10">
-      <SectionLabel>PATH.LOG</SectionLabel>
+      <SectionLabel>JOURNEY.LOG</SectionLabel>
       <motion.h1
         initial={{ opacity: 0, y: 30 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.7 }}
         className="mt-6 font-grotesk text-4xl font-bold leading-tight tracking-tight text-cream md:text-6xl"
       >
-        {t.experience.title}
+        {t.journey.title}
       </motion.h1>
       <motion.p
         initial={{ opacity: 0, y: 20 }}
@@ -22,13 +22,13 @@ export default function Experience() {
         transition={{ delay: 0.15, duration: 0.7 }}
         className="mt-6 max-w-2xl text-lg leading-relaxed text-cream/65"
       >
-        {t.experience.lead}
+        {t.journey.lead}
       </motion.p>
 
       <div className="relative mt-20">
         <span className="absolute left-0 top-0 hidden h-full w-px bg-cream/15 md:block" />
         <div className="space-y-4">
-          {t.experience.items.map((e, i) => (
+          {t.journey.items.map((e, i) => (
             <motion.div
               key={e.role}
               initial={{ opacity: 0, x: -24 }}

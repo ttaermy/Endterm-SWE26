@@ -8,8 +8,8 @@ const en = {
     about: 'ABOUT',
     projects: 'PROJECTS',
     skills: 'SKILLS',
-    experience: 'PATH',
-    blog: 'LOG',
+    journey: 'JOURNEY',
+    beyond: 'BEYOND',
     contact: 'CONTACT',
   },
   hero: {
@@ -129,7 +129,7 @@ const en = {
     ],
     quote: 'A tool is only as honest as the hand that holds it.',
   },
-  experience: {
+  journey: {
     title: 'FLIGHT PATH',
     lead: 'Every stop on the route left a mark on the navigation system.',
     items: [
@@ -165,7 +165,7 @@ const en = {
       },
     ],
   },
-  blog: {
+  beyond: {
     title: 'TRANSMISSION LOG',
     lead: 'Notes from the journey — things I learned the hard way, so you don\'t have to.',
     readMore: 'READ ENTRY',
@@ -227,8 +227,8 @@ const ru: typeof en = {
     about: 'ОБО МНЕ',
     projects: 'ПРОЕКТЫ',
     skills: 'НАВЫКИ',
-    experience: 'ПУТЬ',
-    blog: 'ЖУРНАЛ',
+    journey: 'ПУТЬ',
+    beyond: 'ЖУРНАЛ',
     contact: 'КОНТАКТ',
   },
   hero: {
@@ -336,7 +336,7 @@ const ru: typeof en = {
     ],
     quote: 'Инструмент честен ровно настолько, насколько честна рука, которая его держит.',
   },
-  experience: {
+  journey: {
     title: 'ТРАЕКТОРИЯ ПОЛЁТА',
     lead: 'Каждая точка маршрута оставила след в навигационной системе.',
     items: [
@@ -347,7 +347,7 @@ const ru: typeof en = {
       { period: 'ДАЛЬШЕ', role: 'Будущий Data Scientist', org: 'Возможно, ваша команда', desc: 'Ищу место, где любопытство — это фича, а не баг. Курс проложен.' },
     ],
   },
-  blog: {
+  beyond: {
     title: 'ЖУРНАЛ ПЕРЕДАЧ',
     lead: 'Заметки с маршрута — то, чему я научилась сложным путём, чтобы вы так не делали.',
     readMore: 'ЧИТАТЬ ЗАПИСЬ',
@@ -385,8 +385,8 @@ const kz: typeof en = {
     about: 'МЕН ТУРАЛЫ',
     projects: 'ЖОБАЛАР',
     skills: 'ДАҒДЫЛАР',
-    experience: 'ЖОЛ',
-    blog: 'КҮНДЕЛІК',
+    journey: 'ЖОЛ',
+    beyond: 'КҮНДЕЛІК',
     contact: 'БАЙЛАНЫС',
   },
   hero: {
@@ -464,7 +464,7 @@ const kz: typeof en = {
     ],
     quote: 'Құрал адалдығы — оны ұстаған қолдың адалдығымен өлшенеді.',
   },
-  experience: {
+  journey: {
     title: 'ҰШУ ТРАЕКТОРИЯСЫ',
     lead: 'Маршруттағы әр аялдама навигациялық жүйеде із қалдырды.',
     items: [
@@ -475,7 +475,7 @@ const kz: typeof en = {
       { period: 'КЕЛЕСІ', role: 'Болашақ Data Scientist', org: 'Мүмкін, сіздің команда', desc: 'Қызығушылық — қате емес, мүмкіндік деген жерді іздеймін. Бағыт белгіленді.' },
     ],
   },
-  blog: {
+  beyond: {
     title: 'ХАБАРЛАР КҮНДЕЛІГІ',
     lead: 'Жолдан жазылған жазбалар — қиналып үйренгенім, сіз қиналмаңыз.',
     readMore: 'ЖАЗБАНЫ ОҚУ',

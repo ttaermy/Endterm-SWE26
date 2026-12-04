@@ -16,8 +16,9 @@ export default function Footer() {
           </div>
 
           <div className="flex flex-wrap items-center gap-5 font-mono text-[11px] tracking-[0.15em] text-cream/50">
+            <Link to="/journey" className="transition-colors hover:text-lime">JOURNEY</Link>
             <Link to="/projects" className="transition-colors hover:text-lime">PROJECTS</Link>
-            <Link to="/log" className="transition-colors hover:text-lime">LOG</Link>
+            <Link to="/beyond" className="transition-colors hover:text-lime">BEYOND</Link>
             <Link to="/contact" className="inline-flex items-center gap-1 text-lime">
               CONTACT <ArrowUpRight size={13} />
             </Link>

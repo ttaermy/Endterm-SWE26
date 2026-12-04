@@ -6,10 +6,12 @@ import Footer from '@/components/Footer';
 import Home from '@/pages/Home';
 import About from '@/pages/About';
 import Projects from '@/pages/Projects';
+import ProjectDetail from '@/pages/ProjectDetail';
 import Skills from '@/pages/Skills';
-import Experience from '@/pages/Experience';
-import Blog from '@/pages/Blog';
+import Journey from '@/pages/Journey';
+import Beyond from '@/pages/Beyond';
 import Contact from '@/pages/Contact';
+import NotFound from '@/pages/NotFound';
 
 function ScrollToTop() {
   const { pathname } = useLocation();
@@ -30,12 +32,14 @@ function App() {
             <Routes>
               <Route path="/" element={<Home />} />
               <Route path="/about" element={<About />} />
+              <Route path="/journey" element={<Journey />} />
               <Route path="/projects" element={<Projects />} />
+              <Route path="/projects/etl-pipeline" element={<ProjectDetail />} />
+              <Route path="/projects/data-warehouse" element={<ProjectDetail />} />
               <Route path="/skills" element={<Skills />} />
-              <Route path="/experience" element={<Experience />} />
-              <Route path="/log" element={<Blog />} />
+              <Route path="/beyond" element={<Beyond />} />
               <Route path="/contact" element={<Contact />} />
-              <Route path="*" element={<Home />} />
+              <Route path="*" element={<NotFound />} />
             </Routes>
           </main>
           <Footer />

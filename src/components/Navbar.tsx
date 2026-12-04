@@ -4,13 +4,13 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Menu, X } from 'lucide-react';
 import { useLang, type Lang } from '@/i18n/LanguageContext';
 
-const routes: { path: string; key: 'home' | 'about' | 'projects' | 'skills' | 'experience' | 'blog' | 'contact' }[] = [
+const routes: { path: string; key: 'home' | 'about' | 'journey' | 'projects' | 'skills' | 'beyond' | 'contact' }[] = [
   { path: '/', key: 'home' },
   { path: '/about', key: 'about' },
+  { path: '/journey', key: 'journey' },
   { path: '/projects', key: 'projects' },
   { path: '/skills', key: 'skills' },
-  { path: '/experience', key: 'experience' },
-  { path: '/log', key: 'blog' },
+  { path: '/beyond', key: 'beyond' },
   { path: '/contact', key: 'contact' },
 ];
 

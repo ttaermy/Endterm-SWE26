@@ -4,6 +4,8 @@ import { useLang } from '@/i18n/LanguageContext';
 import { SectionLabel } from '@/components/Decor';
 import { Link } from 'react-router-dom';
 
+const MotionLink = motion(Link);
+
 export default function Projects() {
   const { t } = useLang();
 

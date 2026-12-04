@@ -84,7 +84,7 @@ const incrementalSteps = [
   {
     step: '05',
     title: 'Append the remaining records',
-    desc: 'The survivors are appended to the posts table. On the next run, the watermark has moved — so nothing is processed twice.',
+    desc: 'The survivors are appended to the posts table. On the next run, the watermark has moved — so stored records are not fetched again.',
   },
 ];
 
@@ -105,7 +105,7 @@ const features = [
     icon: Clock,
     title: 'SCHEDULING',
     value: 'every 5 minutes',
-    desc: 'The notebook defines a scheduler that runs the whole ETL function every five minutes, turning a one-off script into a repeating cycle.',
+    desc: 'The notebook defines a scheduler configured to run the ETL function every five minutes. The demonstrated notebook output shows one execution — not a verified continuous run.',
   },
 ];
 
@@ -338,7 +338,7 @@ export default function EtlPipelineCase() {
       <section className="mt-28 border-t border-cream/10 pt-16">
         <SectionLabel>WATERMARK.LOGIC</SectionLabel>
         <h2 className="mt-6 max-w-3xl font-grotesk text-3xl font-bold tracking-tight text-cream md:text-5xl">
-          INCREMENTAL LOADING: NEVER PROCESS THE SAME RECORD TWICE.
+          INCREMENTAL LOADING: FILTERING FOR NEW RECORDS.
         </h2>
 
         <div className="relative mt-16">
@@ -373,11 +373,11 @@ export default function EtlPipelineCase() {
           transition={{ duration: 0.6 }}
           className="mt-14 border border-cream/10 bg-pine/40 p-8"
         >
-          <p className="font-mono text-[10px] tracking-[0.3em] text-sage">WHY IT MATTERS</p>
+          <p className="font-mono text-[10px] tracking-[0.3em] text-sage">HOW IT WORKS</p>
           <p className="mt-3 max-w-3xl leading-relaxed text-cream/70">
-            This avoids inserting already-stored records during subsequent runs — assuming IDs are
-            unique and increasing, as in this example. Every scheduled run only touches what is
-            genuinely new.
+            The method filters records with IDs greater than the highest stored ID — assuming IDs
+            are unique and increasing, as in this example. That keeps repeat runs from inserting
+            already-stored records.
           </p>
         </motion.div>
       </section>
@@ -386,7 +386,7 @@ export default function EtlPipelineCase() {
       <section className="mt-28 border-t border-cream/10 pt-16">
         <SectionLabel>RELIABILITY.CFG</SectionLabel>
         <h2 className="mt-6 font-grotesk text-3xl font-bold tracking-tight text-cream md:text-5xl">
-          BUILT TO RUN WITHOUT SUPERVISION.
+          BUILT FOR SCHEDULED EXECUTION.
         </h2>
 
         <div className="mt-12 grid gap-6 md:grid-cols-3">

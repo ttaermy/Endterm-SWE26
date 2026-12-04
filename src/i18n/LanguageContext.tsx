@@ -198,7 +198,7 @@ items: [
   },
   footer: {
     tagline: 'Built with curiosity, code and too much coffee.',
-    rights: '© 2025 TOMIRIS.EXE — ALL SIGNALS RESERVED',
+    rights: '© 2026 TOMIRIS.EXE — ALL SIGNALS RESERVED',
   },
 };
 
@@ -209,7 +209,7 @@ const ru: typeof en = {
     projects: 'ПРОЕКТЫ',
     skills: 'НАВЫКИ',
     journey: 'ПУТЬ',
-    beyond: 'ЖУРНАЛ',
+    beyond: 'БЕЙОНД',
     contact: 'КОНТАКТ',
   },
   hero: {
@@ -337,7 +337,7 @@ items: [
   },
   footer: {
     tagline: 'Собрано из любопытства, кода и слишком большого количества кофе.',
-    rights: '© 2025 TOMIRIS.EXE — ВСЕ СИГНАЛЫ ЗАЩИЩЕНЫ',
+    rights: '© 2026 TOMIRIS.EXE — ВСЕ СИГНАЛЫ ЗАЩИЩЕНЫ',
   },
 };
 
@@ -348,7 +348,7 @@ const kz: typeof en = {
     projects: 'ЖОБАЛАР',
     skills: 'ДАҒДЫЛАР',
     journey: 'ЖОЛ',
-    beyond: 'КҮНДЕЛІК',
+    beyond: 'БЕЙОНД',
     contact: 'БАЙЛАНЫС',
   },
   hero: {
@@ -476,7 +476,7 @@ items: [
   },
   footer: {
     tagline: 'Қызығушылық, код және тым көп кофе арқылы жасалды.',
-    rights: '© 2025 TOMIRIS.EXE — БАРЛЫҚ СИГНАЛДАР ҚОРҒАЛҒАН',
+    rights: '© 2026 TOMIRIS.EXE — БАРЛЫҚ СИГНАЛДАР ҚОРҒАЛҒАН',
   },
 };
 

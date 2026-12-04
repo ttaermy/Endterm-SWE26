@@ -68,43 +68,24 @@ const en = {
   projects: {
     title: 'ARTIFACTS FROM THE LAB',
     lead: 'Experiments, builds and analyses — each one taught me something the textbook couldn\'t.',
-    items: [
-      {
-        num: '001',
-        name: 'CITYPULSE ALMATY',
-        tags: ['PYTHON', 'PANDAS', 'FOLIUM'],
-        year: '2024-25',
-        desc: 'Geo-visual analysis of urban traffic and air quality patterns across Almaty, rendered as interactive maps from open city data.',
-      },
-      {
-        num: '002',
-        name: 'STUDENTFLOW',
-        tags: ['SQL', 'REACT', 'POSTGRESQL'],
-        year: '2024-25',
-        desc: 'A university course-scheduling analyzer that mines enrollment data to predict registration bottlenecks before they happen.',
-      },
-      {
-        num: '003',
-        name: 'SENTIMENT ORBIT',
-        tags: ['NLP', 'SCIKIT-LEARN', 'D3.JS'],
-        year: '2025',
-        desc: 'Clustering thousands of product reviews into an interactive constellation of opinions — sentiment mapped as star fields.',
-      },
-      {
-        num: '004',
-        name: 'PERSONAL FINANCE MODEL',
-        tags: ['EXCEL', 'PYTHON', 'STATS'],
-        year: '2023',
-        desc: 'A forecasting engine for student budgets: regression on spending habits with what-if scenario simulation.',
-      },
-      {
-        num: '005',
-        name: 'THIS UNIVERSE',
-        tags: ['REACT', 'TYPESCRIPT', 'FRAMER MOTION'],
-        year: '2025',
-        desc: 'The site you are standing in. A portfolio built as an immersive space, because a CV is too small for a universe.',
-      },
-    ],
+items: [
+  {
+    num: '001',
+    slug: 'etl-pipeline',
+    name: 'ETL PIPELINE FOR DATA PROCESSING',
+    tags: ['PYTHON', 'SQL'],
+    year: '—',
+    desc: 'A Python and SQL project focused on data processing.',
+  },
+  {
+    num: '002',
+    slug: 'data-warehouse',
+    name: 'DATA WAREHOUSE DESIGN & ANALYSIS',
+    tags: ['SQL', 'POSTGRESQL'],
+    year: '—',
+    desc: 'A database design and analysis project using SQL and PostgreSQL.',
+  },
+],
   },
   skills: {
     title: 'WEAPONS OF MASS COMPUTATION',

@@ -38,7 +38,7 @@ export default function Projects() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: '-60px' }}
             transition={{ duration: 0.6 }}
-            className="group relative cursor-pointer border-t border-cream/10 py-10 transition-colors duration-300 last:border-b hover:bg-pine/30"
+            className="group relative block cursor-pointer border-t border-cream/10 py-10 transition-colors duration-300 last:border-b hover:bg-pine/30"
           >
             <div className="grid items-start gap-6 md:grid-cols-12 md:items-center">
               <span className="font-mono text-xs tracking-[0.3em] text-lime md:col-span-1">

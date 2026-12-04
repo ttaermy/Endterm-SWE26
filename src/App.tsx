@@ -34,8 +34,7 @@ function App() {
               <Route path="/about" element={<About />} />
               <Route path="/journey" element={<Journey />} />
               <Route path="/projects" element={<Projects />} />
-              <Route path="/projects/etl-pipeline" element={<ProjectDetail />} />
-              <Route path="/projects/data-warehouse" element={<ProjectDetail />} />
+              <Route path="/projects/:projectId" element={<ProjectDetail />} />
               <Route path="/skills" element={<Skills />} />
               <Route path="/beyond" element={<Beyond />} />
               <Route path="/contact" element={<Contact />} />

@@ -30,7 +30,7 @@ export default function Projects() {
       </motion.p>
 
       <div className="mt-20">
-        {t.projects.items.map((p, i) => (
+        {t.projects.items.map((p) => (
           <MotionLink
             to={`/projects/${p.slug}`}
             key={p.num}

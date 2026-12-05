@@ -145,19 +145,19 @@ const en = {
       {
         step: '05',
         title: 'Append the remaining records',
-        desc: 'The survivors are appended to the posts table. On the next run, the watermark has moved — so stored records are not fetched again.',
+        desc: 'The survivors are appended to the posts table. On the next run, the watermark has moved — already-stored records fall outside the filter.',
       },
     ],
     howTitle: 'HOW IT WORKS',
-    how: 'The method filters records with IDs greater than the highest stored ID — assuming IDs are unique and increasing, as in this example. That keeps repeat runs from inserting already-stored records.',
+    how: 'The transform step selects records with IDs greater than the stored maximum ID. This assumes IDs are unique and increasing, as in this source. It reduces repeat processing on re-runs — it is not a guarantee against duplicates for every possible data source.',
   },
   reliability: {
-    heading: 'BUILT FOR SCHEDULED EXECUTION.',
+    heading: 'DESIGNED FOR SCHEDULED EXECUTION.',
     items: [
       {
         title: 'RETRY MECHANISM',
-        value: '3 attempts',
-        desc: 'A failed request is not the end of the run. The pipeline tries again — up to three times in total — before giving up.',
+        value: '3 total attempts',
+        desc: 'The request function allows three total attempts: the initial call plus up to two retries after failures before the run gives up.',
       },
       {
         title: 'EXPONENTIAL BACKOFF',
@@ -167,7 +167,7 @@ const en = {
       {
         title: 'SCHEDULING',
         value: 'every 5 minutes',
-        desc: 'The notebook defines a scheduler configured to run the ETL function every five minutes. The demonstrated notebook output shows one execution — not a verified continuous run.',
+        desc: 'The notebook defines a scheduler configured for a five-minute interval. The scheduler function is never started in the demonstrated notebook execution — only one manual run is shown. Continuous scheduled execution has not been verified.',
       },
     ],
     resultTitle: 'DEMONSTRATED RESULT',
@@ -340,19 +340,19 @@ const ru: EtlPipelineContent = {
       {
         step: '05',
         title: 'Добавление оставшихся записей',
-        desc: 'Прошедшие фильтр записи добавляются в таблицу posts. При следующем запуске знак уже сдвинулся — сохранённые записи не запрашиваются снова.',
+        desc: 'Прошедшие фильтр записи добавляются в таблицу posts. При следующем запуске знак уже сдвинут — сохранённые записи оказываются вне фильтра.',
       },
     ],
     howTitle: 'КАК ЭТО РАБОТАЕТ',
-    how: 'Метод отбирает записи с ID больше максимального сохранённого — в предположении, что ID уникальны и возрастают, как в этом примере. Это не даёт повторным запускам вставлять уже сохранённые записи.',
+    how: 'Этап преобразования отбирает записи с ID больше сохранённого максимума. Это предполагает, что ID уникальны и возрастают, как в этом источнике. Такой подход сокращает повторную обработку при повторных запусках, но не гарантирует защиту от дубликатов для всех возможных источников данных.',
   },
   reliability: {
-    heading: 'СОЗДАН ДЛЯ ЗАПУСКА ПО РАСПИСАНИЮ.',
+    heading: 'СПРОЕКТИРОВАН ДЛЯ ЗАПУСКА ПО РАСПИСАНИЮ.',
     items: [
       {
         title: 'ПОВТОРНЫЕ ПОПЫТКИ',
-        value: '3 попытки',
-        desc: 'Сбой запроса не означает конец запуска. Конвейер пробует снова — до трёх раз в общей сложности — прежде чем сдаться.',
+        value: '3 попытки всего',
+        desc: 'Функция запроса допускает три общие попытки: первоначальный вызов плюс до двух повторов после сбоев, прежде чем запуск прекращается.',
       },
       {
         title: 'ЭКСПОНЕНЦИАЛЬНАЯ ЗАДЕРЖКА',
@@ -362,7 +362,7 @@ const ru: EtlPipelineContent = {
       {
         title: 'ПЛАНИРОВЩИК',
         value: 'каждые 5 минут',
-        desc: 'В ноутбуке определён планировщик, настроенный запускать функцию ETL каждые пять минут. Показанный в ноутбуке вывод — одна попытка выполнения, а не проверенная непрерывная работа.',
+        desc: 'В ноутбуке определён планировщик с пятиминутным интервалом. В показанном выполнении функция планировщика не запускается — продемонстрирован только один ручной запуск. Непрерывная работа по расписанию не проверялась.',
       },
     ],
     resultTitle: 'ПОКАЗАННЫЙ РЕЗУЛЬТАТ',
@@ -394,7 +394,7 @@ const ru: EtlPipelineContent = {
 const kz: EtlPipelineContent = {
   hero: {
     subtitle:
-      'REST API-ден деректерді SQLite дерекқорына автоматты түрде алып, түрлендіріп, жүктейтін Python конвейері — шикі HTTP жауабынан құрылымдық сақтағышқа дейін, қолмен орындалатын қадамсыз.',
+      'REST API-ден деректерді алып, түрлендіріп, SQLite дерекқорына жүктейтін Python конвейері. Төменде көрсетілген бір іске қосу толық циклді көрсетеді: шикі HTTP жауабынан құрылымдық сақтағышқа дейін.',
     viewNotebook: 'НОУТБУКТІ КӨРУ',
     back: 'ЖОБАЛАРҒА ҚАЙТУ',
   },
@@ -532,19 +532,19 @@ const kz: EtlPipelineContent = {
       {
         step: '05',
         title: 'Қалған жазбаларды қосу',
-        desc: 'Сүзгіден өткендер posts кестесіне қосылады. Келесі іске қосуда ватермарк жылжыған — сақталған жазбалар қайта алынмайды.',
+        desc: 'Сүзгіден өткендер posts кестесіне қосылады. Келесі іске қосуда ватермарк жылжыған болады — сақталған жазбалар сүзгіден тыс қалады.',
       },
     ],
     howTitle: 'ҚАЛАЙ ЖҰМЫС ІСТЕЙДІ',
-    how: 'Әдіс сақталған ең үлкен ID-ден үлкен ID-лі жазбаларды сүзеді — ID-лер бірегей және өсіп отырады деп болжайды, осы мысалдағыдай. Бұл қайталанған іске қосулардың сақталған жазбаларды қайта енгізуінен сақтайды.',
+    how: 'Түрлендіру кезеңі сақталған максимумнан үлкен ID-лі жазбаларды таңдайды. Бұл ID-лер бірегей және өсетін деп болжайды — осы дереккөздегідей. Бұл қайталанған іске қосулардағы артық өңдеуді азайтады, бірақ кез келген дереккөз үшін дубликаттарға қарсы кепілдік емес.',
   },
   reliability: {
-    heading: 'КЕСТЕ БОЙЫНША ОРЫНДАУҒА БЕЙІМДЕЛГЕН.',
+    heading: 'КЕСТЕ БОЙЫНША ОРЫНДАУҒА ЖОБАЛАНҒАН.',
     items: [
       {
         title: 'ҚАЙТАЛАУ МЕХАНИЗМІ',
-        value: '3 талпыныс',
-        desc: 'Сұраудың сәтсіздігі іске қосудың соңы емес. Конвейер тапсырмайға дейін — барлығы үш ретке дейін — қайта талпынады.',
+        value: 'барлығы 3 талпыныс',
+        desc: 'Сұрау функциясы үш жалпы талпынысқа мүмкіндік береді: алғашқы шақыру және сәтсіздіктерден кейінгі екіге дейінгі қайталау.',
       },
       {
         title: 'ЭКСПОНЕНЦИАЛДЫ КІДІРІС',
@@ -554,7 +554,7 @@ const kz: EtlPipelineContent = {
       {
         title: 'ЖОСПАРЛАУЫШ',
         value: '5 минут сайын',
-        desc: 'Ноутбукте ETL функциясын 5 минут сайын іске қосуға бейімделген жоспарлауыш анықталған. Ноутбукте көрсетілген нәтиже — бір орындалу, тексерілген үздіксіз жұмыс емес.',
+        desc: 'Ноутбукте бес минуттық интервалға бейімделген жоспарлауыш анықталған. Көрсетілген орындалуда жоспарлауыш функциясы іске қосылмайды — тек бір қолмен орындалған жүгірту көрсетілген. Үздіксіз жоспарлы орындалу расталмаған.',
       },
     ],
     resultTitle: 'КӨРСЕТІЛГЕН НӘТИЖЕ',

@@ -291,7 +291,6 @@ export default function DataWarehouseCase() {
                 <line x1="50" y1="50" x2="50" y2="9" stroke="#B8E58D" strokeOpacity="0.55" strokeWidth="0.7" className="dataflow-dash" />
                 <line x1="50" y1="50" x2="91" y2="50" stroke="#B8E58D" strokeOpacity="0.55" strokeWidth="0.7" className="dataflow-dash" />
                 <line x1="50" y1="50" x2="50" y2="91" stroke="#B8E58D" strokeOpacity="0.55" strokeWidth="0.7" className="dataflow-dash" />
-                <line x1="50" y1="50" x2="9" y2="50" stroke="#B8E58D" strokeOpacity="0.55" strokeWidth="0.7" className="dataflow-dash" />
               </svg>
 
               {/* center fact */}
@@ -315,10 +314,8 @@ export default function DataWarehouseCase() {
                   ['dim_product', 'top-0 left-1/2 -translate-x-1/2'],
                   ['dim_customer', 'right-0 top-1/2 -translate-y-1/2'],
                   ['dim_date', 'bottom-0 left-1/2 -translate-x-1/2'],
-                  ['dim_date', 'left-0 top-1/2 -translate-y-1/2'],
                 ] as [TableId, string][]
               )
-                .filter(([id], idx) => !(id === 'dim_date' && idx === 3))
                 .map(([id, pos]) => {
                   const node = schema[id];
                   const Icon = node.icon;

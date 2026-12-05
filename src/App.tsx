@@ -8,6 +8,7 @@ import About from '@/pages/About';
 import Projects from '@/pages/Projects';
 import ProjectDetail from '@/pages/ProjectDetail';
 import EtlPipelineCase from '@/pages/EtlPipelineCase';
+import DataWarehouseCase from '@/pages/DataWarehouseCase';
 import Skills from '@/pages/Skills';
 import Journey from '@/pages/Journey';
 import Beyond from '@/pages/Beyond';
@@ -36,6 +37,7 @@ function App() {
               <Route path="/journey" element={<Journey />} />
               <Route path="/projects" element={<Projects />} />
               <Route path="/projects/etl-pipeline" element={<EtlPipelineCase />} />
+              <Route path="/projects/data-warehouse" element={<DataWarehouseCase />} />
               <Route path="/projects/:projectId" element={<ProjectDetail />} />
               <Route path="/skills" element={<Skills />} />
               <Route path="/beyond" element={<Beyond />} />

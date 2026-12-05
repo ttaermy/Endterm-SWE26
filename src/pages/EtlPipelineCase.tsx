@@ -1,116 +1,58 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { ArrowLeft, ArrowRight, Check, ChevronDown, Clock, Database, ExternalLink, Github, Radio, Repeat, Send, Timer } from 'lucide-react';
+import {
+  ArrowLeft,
+  ArrowRight,
+  Check,
+  ChevronDown,
+  Clock,
+  Database,
+  ExternalLink,
+  Github,
+  Radio,
+  Repeat,
+  Send,
+  Timer,
+} from 'lucide-react';
 import { SectionLabel } from '@/components/Decor';
+import { useLang } from '@/i18n/LanguageContext';
+import { etlPipelineDict } from '@/i18n/etlPipeline';
 
 const GITHUB_URL = 'https://github.com/ttaermy/Data-Science/blob/main/ETL.ipynb';
 
 const techStack = ['PYTHON', 'PANDAS', 'REQUESTS', 'SQLITE', 'SCHEDULE'];
 
-const stages = [
-  {
-    id: 'extract',
-    num: '01',
-    name: 'EXTRACT',
-    icon: Radio,
-    source: 'JSONPlaceholder REST API',
-    library: 'requests',
-    points: [
-      'HTTP GET request to the public JSONPlaceholder API',
-      '10-second timeout on the connection',
-      'Up to 3 retry attempts when a request fails',
-      'Exponential backoff: the wait starts at 2 seconds and grows after each failure',
-    ],
-    detail:
-      'The first stage reaches out to the JSONPlaceholder REST API with a plain HTTP GET request. The connection is given 10 seconds to respond. If the request fails, it is retried up to three times, waiting 2 seconds before the first retry and doubling that wait after every failure — so a temporary network problem does not kill the whole run.',
-  },
-  {
-    id: 'transform',
-    num: '02',
-    name: 'TRANSFORM',
-    icon: Repeat,
-    source: 'Pandas DataFrame',
-    library: 'pandas',
-    points: [
-      'Convert the raw API response into a Pandas DataFrame',
-      'Select the userId, id, title and body columns',
-      'Filter records where id is greater than the last stored ID',
-      'Convert titles to uppercase',
-      'Add a load timestamp to every record',
-    ],
-    detail:
-      'Stage two turns the JSON response into a Pandas DataFrame and keeps only the four useful columns: userId, id, title and body. It then compares every record against the highest ID already stored in the database and keeps only newer ones — the incremental filter. Finally it uppercases the titles and stamps each row with the time it was processed.',
-  },
-  {
-    id: 'load',
-    num: '03',
-    name: 'LOAD',
-    icon: Database,
-    source: 'SQLite database',
-    library: 'posts.db · table posts',
-    points: [
-      'Destination is a local SQLite database file: posts.db',
-      'Records land in a table named posts',
-      'New rows are appended with pandas to_sql',
-      'Existing rows are never rewritten or duplicated',
-    ],
-    detail:
-      'The final stage writes the surviving records into a local SQLite database file called posts.db, inside a table named posts. Appending with pandas to_sql means only genuinely new rows are inserted — anything already stored stays exactly as it was.',
-  },
-] as const;
+const stageIcons = [Radio, Repeat, Database] as const;
 
-const incrementalSteps = [
-  {
-    step: '01',
-    title: 'Connect to the SQLite database',
-    desc: 'The pipeline opens a connection to posts.db — the single source of truth for what has already been processed.',
-  },
-  {
-    step: '02',
-    title: 'Retrieve MAX(id) from the posts table',
-    desc: 'One query asks the database for the highest record ID it currently holds. This number is the watermark.',
-  },
-  {
-    step: '03',
-    title: 'Compare incoming record IDs with the stored maximum',
-    desc: 'Every record fetched from the API is checked against that watermark: is its ID newer than what is stored?',
-  },
-  {
-    step: '04',
-    title: 'Keep only records with a larger ID',
-    desc: 'Anything at or below the watermark is dropped. Only genuinely new records survive the filter.',
-  },
-  {
-    step: '05',
-    title: 'Append the remaining records',
-    desc: 'The survivors are appended to the posts table. On the next run, the watermark has moved — so stored records are not fetched again.',
-  },
-];
+function CodePanel({ code, label }: { code: string; label: string }) {
+  return (
+    <div className="overflow-hidden border border-cream/15 bg-[#0d1514]">
+      <div className="flex items-center justify-between border-b border-cream/10 px-4 py-2">
+        <span className="font-mono text-[10px] tracking-[0.25em] text-cream/40">{label}</span>
+        <span className="h-2 w-2 rounded-full bg-lime/60" />
+      </div>
+      <pre className="overflow-x-auto p-4 font-mono text-[12px] leading-relaxed text-sage md:text-[13px]">
+        <code>{code}</code>
+      </pre>
+    </div>
+  );
+}
 
-const features = [
-  {
-    icon: Repeat,
-    title: 'RETRY MECHANISM',
-    value: '3 attempts',
-    desc: 'A failed request is not the end of the run. The pipeline tries again — up to three times in total — before giving up.',
-  },
-  {
-    icon: Timer,
-    title: 'EXPONENTIAL BACKOFF',
-    value: '2s → 4s → 8s',
-    desc: 'The wait between retries starts at 2 seconds and doubles after each failed request, giving an overloaded API room to recover.',
-  },
-  {
-    icon: Clock,
-    title: 'SCHEDULING',
-    value: 'every 5 minutes',
-    desc: 'The notebook defines a scheduler configured to run the ETL function every five minutes. The demonstrated notebook output shows one execution — not a verified continuous run.',
-  },
-];
-
-function StagePanel({ open, onToggle, stage, index }: { open: boolean; onToggle: () => void; stage: (typeof stages)[number]; index: number }) {
-  const Icon = stage.icon;
+function StagePanel({
+  open,
+  onToggle,
+  index,
+  content,
+  codeLabel,
+}: {
+  open: boolean;
+  onToggle: () => void;
+  index: number;
+  content: (typeof etlPipelineDict.en.stages.items)[number];
+  codeLabel: string;
+}) {
+  const Icon = stageIcons[index];
   return (
     <motion.div
       initial={{ opacity: 0, y: 30 }}
@@ -127,17 +69,17 @@ function StagePanel({ open, onToggle, stage, index }: { open: boolean; onToggle:
         }`}
       >
         <div className="flex items-center justify-between">
-          <span className="font-mono text-xs tracking-[0.3em] text-lime">{stage.num}</span>
+          <span className="font-mono text-xs tracking-[0.3em] text-lime">{content.num}</span>
           <Icon size={22} className={open ? 'text-lime' : 'text-cream/50'} />
         </div>
-        <h3 className="mt-6 font-grotesk text-3xl font-bold tracking-tight text-cream">{stage.name}</h3>
+        <h3 className="mt-6 font-grotesk text-3xl font-bold tracking-tight text-cream">{content.name}</h3>
         <p className="mt-6 font-mono text-[10px] uppercase tracking-[0.2em] text-cream/40">SOURCE</p>
-        <p className="mt-1 text-sm text-sage">{stage.source}</p>
+        <p className="mt-1 text-sm text-sage">{content.source}</p>
         <p className="mt-4 font-mono text-[10px] uppercase tracking-[0.2em] text-cream/40">LIBRARY</p>
-        <p className="mt-1 text-sm text-sage">{stage.library}</p>
+        <p className="mt-1 text-sm text-sage">{content.library}</p>
 
         <ul className="mt-6 space-y-2.5">
-          {stage.points.map((pt) => (
+          {content.points.map((pt) => (
             <li key={pt} className="flex items-start gap-2.5 text-[13px] leading-relaxed text-cream/70">
               <Check size={14} className="mt-0.5 shrink-0 text-lime" />
               {pt}
@@ -152,13 +94,14 @@ function StagePanel({ open, onToggle, stage, index }: { open: boolean; onToggle:
       </button>
 
       {open && (
-        <motion.p
+        <motion.div
           initial={{ opacity: 0, height: 0 }}
           animate={{ opacity: 1, height: 'auto' }}
-          className="overflow-hidden border border-t-0 border-lime/30 bg-forest/80 p-6 text-sm leading-relaxed text-cream/70"
+          className="space-y-4 overflow-hidden border border-t-0 border-lime/30 bg-forest/80 p-6"
         >
-          {stage.detail}
-        </motion.p>
+          <p className="text-sm leading-relaxed text-cream/70">{content.detail}</p>
+          <CodePanel code={content.code} label={codeLabel} />
+        </motion.div>
       )}
     </motion.div>
   );
@@ -183,7 +126,11 @@ function FlowConnector({ vertical }: { vertical: boolean }) {
 }
 
 export default function EtlPipelineCase() {
+  const { lang } = useLang();
+  const dw = etlPipelineDict[lang];
   const [openStage, setOpenStage] = useState<string | null>('extract');
+
+  const reliabilityIcons = [Repeat, Timer, Clock] as const;
 
   return (
     <div className="mx-auto max-w-7xl px-6 pb-28 pt-36 lg:px-10">
@@ -201,11 +148,7 @@ export default function EtlPipelineCase() {
             <span className="block text-4xl text-cream md:text-6xl">AUTOMATED</span>
             <span className="outline-text-lime block text-4xl md:text-6xl">ETL PIPELINE</span>
           </h1>
-          <p className="mt-8 max-w-2xl text-lg leading-relaxed text-cream/70">
-            A Python pipeline that automates the extraction, transformation and loading of data
-            from a REST API into a SQLite database — from raw HTTP response to structured storage,
-            with no manual step in between.
-          </p>
+          <p className="mt-8 max-w-2xl text-lg leading-relaxed text-cream/70">{dw.hero.subtitle}</p>
         </motion.div>
 
         <motion.div
@@ -228,23 +171,18 @@ export default function EtlPipelineCase() {
             className="group mt-8 inline-flex items-center gap-3 bg-lime px-7 py-4 font-mono text-xs tracking-[0.2em] text-forest transition-colors duration-300 hover:bg-cream"
           >
             <Github size={15} />
-            VIEW THE NOTEBOOK
+            {dw.hero.viewNotebook}
             <ExternalLink size={13} className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
           </a>
         </motion.div>
       </div>
 
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 0.3, duration: 0.7 }}
-        className="mt-14"
-      >
+      <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.3, duration: 0.7 }} className="mt-14">
         <Link
           to="/projects"
           className="inline-flex items-center gap-3 font-mono text-[11px] tracking-[0.25em] text-cream/50 transition-colors hover:text-lime"
         >
-          <ArrowLeft size={14} /> BACK TO PROJECTS
+          <ArrowLeft size={14} /> {dw.hero.back}
         </Link>
       </motion.div>
 
@@ -259,8 +197,7 @@ export default function EtlPipelineCase() {
             transition={{ duration: 0.6 }}
             className="font-grotesk text-2xl font-medium leading-snug text-cream md:text-3xl lg:col-span-7"
           >
-            The pipeline retrieves post data from the JSONPlaceholder API, transforms it using
-            Pandas, and stores the processed records in a local SQLite database.
+            {dw.overview.lead}
           </motion.p>
           <motion.div
             initial={{ opacity: 0, y: 24 }}
@@ -270,14 +207,11 @@ export default function EtlPipelineCase() {
             className="lg:col-span-5"
           >
             <div className="border border-lime/30 bg-pine/40 p-8">
-              <p className="font-mono text-[10px] tracking-[0.3em] text-lime">MAIN CHALLENGE</p>
-              <p className="mt-4 leading-relaxed text-cream/75">
-                Avoiding unnecessary reprocessing. Instead of reloading everything on every run,
-                the pipeline checks the highest existing record ID and loads only newer records.
-              </p>
+              <p className="font-mono text-[10px] tracking-[0.3em] text-lime">{dw.overview.challengeTitle}</p>
+              <p className="mt-4 leading-relaxed text-cream/75">{dw.overview.challenge}</p>
             </div>
             <div className="mt-6 flex items-center justify-between border border-cream/10 bg-pine/30 px-6 py-4">
-              <span className="font-mono text-[10px] tracking-[0.25em] text-cream/40">DEMONSTRATED RUN</span>
+              <span className="font-mono text-[10px] tracking-[0.25em] text-cream/40">{dw.overview.runLabel}</span>
               <span className="font-grotesk text-2xl font-bold text-lime">100 ROWS</span>
             </div>
           </motion.div>
@@ -293,21 +227,20 @@ export default function EtlPipelineCase() {
               THREE STAGES, ONE FLOW.
             </h2>
           </div>
-          <p className="font-mono text-[10px] tracking-[0.25em] text-cream/40">
-            CLICK A STAGE TO OPEN ITS DETAIL
-          </p>
+          <p className="font-mono text-[10px] tracking-[0.25em] text-cream/40">{dw.stages.hint}</p>
         </div>
 
         {/* vertical on mobile */}
         <div className="mt-12 flex flex-col md:hidden">
-          {stages.map((stage, i) => (
-            <div key={stage.id}>
+          {dw.stages.items.map((stage, i) => (
+            <div key={stage.num}>
               {i > 0 && <FlowConnector vertical />}
               <StagePanel
-                stage={stage}
+                content={stage}
                 index={i}
-                open={openStage === stage.id}
-                onToggle={() => setOpenStage(openStage === stage.id ? null : stage.id)}
+                codeLabel={dw.stages.codeLabel}
+                open={openStage === stage.name}
+                onToggle={() => setOpenStage(openStage === stage.name ? null : stage.name)}
               />
             </div>
           ))}
@@ -315,14 +248,15 @@ export default function EtlPipelineCase() {
 
         {/* horizontal on desktop */}
         <div className="mt-12 hidden md:flex md:items-stretch">
-          {stages.map((stage, i) => (
-            <div key={stage.id} className="flex flex-1 items-stretch">
+          {dw.stages.items.map((stage, i) => (
+            <div key={stage.num} className="flex flex-1 items-stretch">
               {i > 0 && <FlowConnector vertical={false} />}
               <StagePanel
-                stage={stage}
+                content={stage}
                 index={i}
-                open={openStage === stage.id}
-                onToggle={() => setOpenStage(openStage === stage.id ? null : stage.id)}
+                codeLabel={dw.stages.codeLabel}
+                open={openStage === stage.name}
+                onToggle={() => setOpenStage(openStage === stage.name ? null : stage.name)}
               />
             </div>
           ))}
@@ -330,7 +264,7 @@ export default function EtlPipelineCase() {
 
         <div className="mt-10 flex items-center gap-3 font-mono text-[10px] tracking-[0.25em] text-cream/40">
           <Send size={12} className="text-lime" />
-          DATA FLOWS LEFT TO RIGHT — API RESPONSE IN, DATABASE ROWS OUT
+          {dw.stages.flowNote}
         </div>
       </section>
 
@@ -338,13 +272,13 @@ export default function EtlPipelineCase() {
       <section className="mt-28 border-t border-cream/10 pt-16">
         <SectionLabel>WATERMARK.LOGIC</SectionLabel>
         <h2 className="mt-6 max-w-3xl font-grotesk text-3xl font-bold tracking-tight text-cream md:text-5xl">
-          INCREMENTAL LOADING: FILTERING FOR NEW RECORDS.
+          {dw.incremental.heading}
         </h2>
 
         <div className="relative mt-16">
           <span className="absolute left-[7px] top-2 h-[calc(100%-16px)] w-px bg-gradient-to-b from-lime/50 via-cream/15 to-transparent" />
           <div className="space-y-10">
-            {incrementalSteps.map((s, i) => (
+            {dw.incremental.steps.map((s, i) => (
               <motion.div
                 key={s.step}
                 initial={{ opacity: 0, x: -20 }}
@@ -366,32 +300,32 @@ export default function EtlPipelineCase() {
           </div>
         </div>
 
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-60px' }}
-          transition={{ duration: 0.6 }}
-          className="mt-14 border border-cream/10 bg-pine/40 p-8"
-        >
-          <p className="font-mono text-[10px] tracking-[0.3em] text-sage">HOW IT WORKS</p>
-          <p className="mt-3 max-w-3xl leading-relaxed text-cream/70">
-            The method filters records with IDs greater than the highest stored ID — assuming IDs
-            are unique and increasing, as in this example. That keeps repeat runs from inserting
-            already-stored records.
-          </p>
-        </motion.div>
+        <div className="mt-14 grid gap-8 lg:grid-cols-2">
+          <div>
+            <p className="font-mono text-[10px] tracking-[0.25em] text-sage">{dw.incremental.watermarkCodeLabel}</p>
+            <div className="mt-3">
+              <CodePanel code={dw.incremental.watermarkCode} label="GET_LAST_ID.PY" />
+            </div>
+          </div>
+          <div>
+            <p className="font-mono text-[10px] tracking-[0.25em] text-sage">{dw.incremental.howTitle}</p>
+            <p className="mt-3 max-w-3xl border-l-2 border-lime/40 pl-4 leading-relaxed text-cream/70">
+              {dw.incremental.how}
+            </p>
+          </div>
+        </div>
       </section>
 
       {/* ============ E. RELIABILITY & SCHEDULING ============ */}
       <section className="mt-28 border-t border-cream/10 pt-16">
         <SectionLabel>RELIABILITY.CFG</SectionLabel>
         <h2 className="mt-6 font-grotesk text-3xl font-bold tracking-tight text-cream md:text-5xl">
-          BUILT FOR SCHEDULED EXECUTION.
+          {dw.reliability.heading}
         </h2>
 
         <div className="mt-12 grid gap-6 md:grid-cols-3">
-          {features.map((f, i) => {
-            const Icon = f.icon;
+          {dw.reliability.items.map((f, i) => {
+            const Icon = reliabilityIcons[i];
             return (
               <motion.div
                 key={f.title}
@@ -421,10 +355,8 @@ export default function EtlPipelineCase() {
           className="mt-10 flex flex-col items-start justify-between gap-6 border border-lime/30 bg-lime/5 p-8 md:flex-row md:items-center"
         >
           <div>
-            <p className="font-mono text-[10px] tracking-[0.3em] text-lime">DEMONSTRATED RESULT</p>
-            <p className="mt-2 font-grotesk text-xl font-bold text-cream md:text-2xl">
-              The notebook shows one execution that loaded 100 rows.
-            </p>
+            <p className="font-mono text-[10px] tracking-[0.3em] text-lime">{dw.reliability.resultTitle}</p>
+            <p className="mt-2 font-grotesk text-xl font-bold text-cream md:text-2xl">{dw.reliability.result}</p>
           </div>
           <a
             href={GITHUB_URL}
@@ -432,17 +364,82 @@ export default function EtlPipelineCase() {
             rel="noopener noreferrer"
             className="inline-flex shrink-0 items-center gap-3 border border-lime px-7 py-4 font-mono text-xs tracking-[0.2em] text-lime transition-colors duration-300 hover:bg-lime hover:text-forest"
           >
-            <Github size={15} /> OPEN ETL.IPYNB
+            <Github size={15} /> {dw.reliability.openNotebook}
             <ArrowRight size={13} />
           </a>
         </motion.div>
+      </section>
 
-        <div className="mt-16">
+      {/* ============ F. LIMITATIONS ============ */}
+      <section className="mt-28 border-t border-cream/10 pt-16">
+        <SectionLabel>LIMITATIONS.LOG</SectionLabel>
+        <h2 className="mt-6 max-w-3xl font-grotesk text-3xl font-bold tracking-tight text-cream md:text-5xl">
+          {dw.limitations.heading}
+        </h2>
+        <p className="mt-6 max-w-3xl leading-relaxed text-cream/70">{dw.limitations.intro}</p>
+
+        <div className="mt-10 grid gap-4 md:grid-cols-2">
+          {dw.limitations.items.map((item, i) => (
+            <motion.div
+              key={item}
+              initial={{ opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: '-60px' }}
+              transition={{ delay: (i % 2) * 0.08, duration: 0.5 }}
+              className="flex items-start gap-4 border border-cream/10 bg-pine/40 p-6"
+            >
+              <span className="font-mono text-xs tracking-[0.3em] text-sage">0{i + 1}</span>
+              <p className="text-sm leading-relaxed text-cream/70">{item}</p>
+            </motion.div>
+          ))}
+        </div>
+      </section>
+
+      {/* ============ G. REFLECTION ============ */}
+      <section className="mt-28 border-t border-cream/10 pt-16">
+        <SectionLabel>REFLECTION.TXT</SectionLabel>
+        <h2 className="mt-6 max-w-3xl font-grotesk text-3xl font-bold tracking-tight text-cream md:text-5xl">
+          {dw.reflection.heading}
+        </h2>
+
+        <ul className="mt-10 grid gap-4 md:grid-cols-2">
+          {dw.reflection.items.map((item, i) => (
+            <motion.li
+              key={item}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: '-60px' }}
+              transition={{ delay: (i % 2) * 0.08, duration: 0.5 }}
+              className="flex items-start gap-4 border-l-2 border-lime/40 pl-5 text-sm leading-relaxed text-cream/75"
+            >
+              <span className="mt-1.5 inline-block h-1.5 w-1.5 shrink-0 rounded-full bg-lime" />
+              {item}
+            </motion.li>
+          ))}
+        </ul>
+
+        <div className="mt-16 flex flex-col items-start gap-5 md:flex-row md:items-center">
+          <a
+            href={GITHUB_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group inline-flex items-center gap-3 bg-lime px-8 py-4 font-mono text-xs tracking-[0.2em] text-forest transition-colors duration-300 hover:bg-cream"
+          >
+            <Github size={15} /> {dw.hero.viewNotebook}
+            <ExternalLink size={13} className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+          </a>
+          <Link
+            to="/projects/data-warehouse"
+            className="group inline-flex items-center gap-3 border border-lime px-8 py-4 font-mono text-xs tracking-[0.2em] text-lime transition-colors duration-300 hover:bg-lime hover:text-forest"
+          >
+            <Database size={15} /> {dw.reflection.nextCase}: DATA WAREHOUSE
+            <ArrowRight size={13} className="transition-transform duration-300 group-hover:translate-x-1" />
+          </Link>
           <Link
             to="/projects"
-            className="inline-flex items-center gap-3 border border-lime px-8 py-4 font-mono text-xs tracking-[0.25em] text-lime transition-colors duration-300 hover:bg-lime hover:text-forest"
+            className="inline-flex items-center gap-3 font-mono text-[11px] tracking-[0.25em] text-cream/50 transition-colors hover:text-lime"
           >
-            <ArrowLeft size={15} /> ALL PROJECTS
+            <ArrowLeft size={14} /> {dw.hero.back}
           </Link>
         </div>
       </section>

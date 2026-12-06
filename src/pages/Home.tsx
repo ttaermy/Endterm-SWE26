@@ -67,9 +67,9 @@ export default function Home() {
               custom={3}
               className="hidden flex-col items-end gap-2 font-mono text-[10px] tracking-[0.2em] text-cream/40 md:flex"
             >
-              <span>54.8917° N — 79.98° E</span>
               <span>KBTU / ALMATY / KZ</span>
-              <span className="text-lime/70">DATA_SCIENCE_LOADER: 74%</span>
+              <span>SYS.CURIOSITY — RUNNING</span>
+              <span className="text-lime/70">TOMIRIS.EXE — v2026</span>
             </motion.div>
           </div>
         </div>

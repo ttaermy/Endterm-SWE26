@@ -2,18 +2,18 @@
 
 ## Product intent & audience
 
-- Personal portfolio "TOMIRIS.EXE": immersive, artistic digital-universe experience for Tomiris, an Information Systems student at KBTU and aspiring Data Scientist.
+- Personal portfolio "TOMIRIS.EXE": immersive, artistic digital-universe experience for Tomiris, an Information Systems undergraduate at KBTU (Almaty, enrolled 2024) and aspiring Data Scientist. Built as a final TSIS submission — factual accuracy and privacy are submission requirements, not just polish.
 - Must avoid looking like a generic student/CV/corporate template.
 - Seven main pages with fixed navigation order: HOME, ABOUT, JOURNEY, PROJECTS, SKILLS, BEYOND, CONTACT.
 - Fully static (no backend), compatible with static hosting on InfinityFree.
-- Full i18n: EN / RU / KZ across all pages.
-- Project detail pages are evolving from placeholders into polished, interactive technical case studies with real project content.
+- Full i18n: EN / RU / KZ across all pages, including essential nav, buttons, and page content.
+- Project detail pages are polished technical case studies; two featured GitHub projects: ETL Pipeline for Data Processing and Data Warehouse Design & Analysis.
 
 ## Brand personality & voice
 
 - Futuristic, experimental, sophisticated; playful systems/terminal motifs: "TOMIRIS.EXE" logo, "SYSTEM VITALS", "send a signal", blinking cursors, status lines, monospace page labels (e.g. JOURNEY.LOG, PROJECT_001 / ETL.SYS).
 - First-person, curious, data-driven tone ("Curious mind. Data-driven future.").
-- Case-study content is honest and technical: no invented business clients, production deployments, or business impact — only what the notebook actually demonstrates.
+- Honest, conservative content standard (reinforced by TSIS pass): no fabricated stats, titles, awards, employers, duties, or exact dates — year-only where supported; aspirational entries clearly framed as forward-looking; decorative terminal labels must be non-factual (e.g. "∞ / curiosity", not fake percentages).
 
 ## Visual design & UX direction
 
@@ -24,26 +24,28 @@
 - Interactions: scroll-in animations (Framer Motion), hover inversion on primary CTAs, blinking cursor accents.
 - Avoid: generic gradients, excessive glow, excessive rounded cards, predictable template layouts, generic dashboards.
 - Minimal fixed nav bar with the seven page links, language selector, responsive mobile menu.
-- Placeholder pages still match site styling (project detail "under construction" state, 404 with giant 404 typography + orbit ring + "return home / report anomaly" actions).
+- Contact page: form removed entirely; direct external-channel links (safe `target="_blank"` + `rel="noopener noreferrer"`) plus a privacy-note panel. 404 page uses giant 404 typography + orbit ring + "return home / report anomaly" actions.
+- Beyond page: interest cards reuse the card layout (tag, title, description, index number) with no links or dated-article framing.
 
 ## Decisions, constraints & rationale
 
 - Stack: React + Vite + TypeScript + Tailwind + React Router + Framer Motion + lucide-react only; no extra UI/icon packages, no backend (per `.bolt/prompt` rules and user constraint).
 - `@/` path alias used for module imports.
-- User explicitly forbids rebuilding the app or redesigning the homepage; iterations are incremental, preserving existing styling, animations, reusable components, and homepage composition.
-- Routes: `/journey` (Academic Journey, `Journey.tsx`) and `/beyond` (Beyond the Screen, `Beyond.tsx`).
-- Project detail routing: `/projects/etl-pipeline` renders dedicated `src/pages/EtlPipelineCase.tsx` (full case study); `/projects/data-warehouse` and unknown slugs fall through to shared `src/pages/ProjectDetail.tsx` placeholder (old ETL stub removed; unknown slug renders inline "artifact not found" state).
-- ETL case study content: JSONPlaceholder API → Pandas transform → SQLite (`posts.db`, `posts` table); incremental loading via MAX(id) watermark; retry (3 attempts) + exponential backoff (2s base) + 5-minute scheduling; demonstrated run of 100 rows; links to real notebook at github.com/ttaermy/Data-Science/blob/main/ETL.ipynb.
-- Unknown routes render a dedicated 404 (`src/pages/NotFound.tsx`) instead of redirecting to Home.
-- Files created so far: `Journey.tsx`, `Beyond.tsx`, `ProjectDetail.tsx`, `NotFound.tsx`, `EtlPipelineCase.tsx`; modified: `App.tsx`, `Navbar.tsx`, `Footer.tsx`, `LanguageContext.tsx`, `index.css`.
-- Translations/i18n keys renamed (`journey`/`beyond`) but translated strings and personal info intentionally untouched.
-- Client-side routing means deep links (e.g. `/journey`) need hosting-side rewrites to `index.html` for direct access.
-- Typecheck and production build verified passing after ETL case study work.
+- User explicitly forbids rebuilding the app or redesigning the homepage; iterations are incremental, preserving existing styling, animations, reusable components, routes, and homepage composition. Restated for the TSIS pass and expected to hold.
+- Routes: `/journey` (Academic Journey, `Journey.tsx`), `/beyond` (Beyond the Screen, `Beyond.tsx`); unknown routes render dedicated 404 (`NotFound.tsx`).
+- Project detail routing: `/projects/etl-pipeline` → dedicated `src/pages/EtlPipelineCase.tsx`; `/projects/data-warehouse` and unknown slugs fall through to shared `src/pages/ProjectDetail.tsx` placeholder.
+- ETL case study content: JSONPlaceholder API → Pandas transform → SQLite (`posts.db`); incremental loading via MAX(id) watermark; retry (3 attempts, exponential backoff 2s base) + 5-minute scheduling; demonstrated run of 100 rows; links to real notebook at github.com/ttaermy/Data-Science/blob/main/ETL.ipynb.
+- Verified content facts (use only these): school = Gymnasium No. 56 named after Kanysh Satpayev (no valedictorian/award claim); coursework: C++, Python, Algorithms & Data Structures, Databases, Statistics, Data Storage & Analysis, Power BI; tools: Python, pandas, NumPy, matplotlib, SQL, MySQL, PostgreSQL, Power BI, Git, GitHub, Microsoft Office; currently learning: Tableau, Mandarin; beginner: Korean, Spanish; fluent languages: Kazakh, Russian, English; interests: video games, Asian dramas, anime, reading, languages, cultures, travel; links: github.com/ttaermy, linkedin.com/in/ttulebayeva. Never publish age, birthday, grades/GPA, address, phone, or personal documents; no invented email.
+- Journey truthful timeline: school education, KBTU Information Systems (2024–present) with actual coursework, documented volunteer participation at APhB/NChB 2024 and Almaty Tech Cup 2024 (described conservatively, no invented duties/outcomes), founding an English Language Club, aspirational closing entry.
+- Removed (do not reintroduce): fabricated home stats ("12+ datasets", "4 languages", "3+ years", "DATA_SCIENCE_LOADER: 74%"), geographic coordinates, birth year, "first line of code 2022", research lab, internships, Dean's List, hackathon finalist, "cut reporting time by 60%", fake dated blog posts, Scikit-learn/D3.js/Figma/Linux/REST APIs skill claims, proficiency percentages, fake form success state.
+- Files changed in the TSIS pass: translation dictionary (EN/RU/KZ), `Home.tsx`, `Beyond.tsx`, `Contact.tsx`. Earlier files: `Journey.tsx`, `ProjectDetail.tsx`, `NotFound.tsx`, `EtlPipelineCase.tsx`, `App.tsx`, `Navbar.tsx`, `Footer.tsx`, `LanguageContext.tsx`, `index.css`.
+- Client-side routing means deep links (e.g. `/journey`) need hosting-side rewrites to `index.html`.
+- Verification status: typecheck passed; lint 0 errors / 2 pre-existing react-refresh warnings in LanguageContext; production build succeeded. Visual browser testing not possible from the tool.
 
 ## Open questions & assumptions
 
-- Remaining project detail pages (e.g. data-warehouse) are still placeholders awaiting case-study treatment; likely more slugs/routes as real projects are added.
-- Case-study pages currently English-only; i18n coverage for new case-study content unresolved.
-- Other content (timeline, posts, contact details) still placeholder/illustrative.
-- Expanded translations may need i18n mechanism review.
+- `/projects/data-warehouse` detail page is still a placeholder awaiting case-study treatment.
+- Case-study pages currently English-only; i18n coverage for case-study content unresolved.
+- Contact form removed — confirm whether a functional (demo-safe) contact mechanism is wanted later, or the links-only layout is final.
 - InfinityFree hosting config (build output, base path, SPA rewrites for deep links) not yet addressed.
+- Some removed skills (e.g. Seaborn, React, TypeScript) may warrant re-adding if the user later confirms them.

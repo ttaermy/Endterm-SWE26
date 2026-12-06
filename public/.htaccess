@@ -1,0 +1,16 @@
+# Apache rewrite fallback for React Router deep links (InfinityFree / htdocs).
+# Preserves normal requests for existing files and directories; redirects
+# everything else to index.html so client-side routes resolve on direct entry.
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+
+  # Never rewrite requests that point to an existing file or directory
+  RewriteCond %{REQUEST_FILENAME} -f [OR]
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteRule ^ - [L]
+
+  # Otherwise serve index.html for any path without a file extension
+  RewriteRule ^ index.html [L]
+</IfModule>

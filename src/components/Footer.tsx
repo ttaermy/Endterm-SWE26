@@ -15,14 +15,14 @@ export default function Footer() {
             <p className="mt-2 max-w-xs text-sm text-cream/50">{t.footer.tagline}</p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-5 font-mono text-[11px] tracking-[0.15em] text-cream/50">
-            <Link to="/journey" className="transition-colors hover:text-lime">JOURNEY</Link>
-            <Link to="/projects" className="transition-colors hover:text-lime">PROJECTS</Link>
-            <Link to="/beyond" className="transition-colors hover:text-lime">BEYOND</Link>
+          <nav aria-label="Footer" className="flex flex-wrap items-center gap-5 font-mono text-[11px] tracking-[0.15em] text-cream/50">
+            <Link to="/journey" className="transition-colors hover:text-lime">{t.nav.journey}</Link>
+            <Link to="/projects" className="transition-colors hover:text-lime">{t.nav.projects}</Link>
+            <Link to="/beyond" className="transition-colors hover:text-lime">{t.nav.beyond}</Link>
             <Link to="/contact" className="inline-flex items-center gap-1 text-lime">
-              CONTACT <ArrowUpRight size={13} />
+              {t.nav.contact} <ArrowUpRight size={13} />
             </Link>
-          </div>
+          </nav>
         </div>
         <p className="mt-10 font-mono text-[10px] tracking-[0.2em] text-cream/30">{t.footer.rights}</p>
       </div>

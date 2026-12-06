@@ -203,6 +203,20 @@ items: [
     tagline: 'Built with curiosity, code and too much coffee.',
     rights: '© 2026 TOMIRIS.EXE — ALL SIGNALS RESERVED',
   },
+  notFound: {
+    label: 'ERROR 404 — SIGNAL LOST',
+    title: 'PAGE OUT OF ORBIT',
+    desc: 'This coordinate does not exist in the universe. The route may have been moved, renamed, or never plotted at all.',
+    returnHome: 'RETURN HOME',
+    reportAnomaly: 'REPORT ANOMALY',
+  },
+  projectDetail: {
+    unknownTitle: 'Unknown project.',
+    backToProjects: 'BACK TO PROJECTS',
+    underConstruction: 'Under construction',
+    underConstructionDesc: 'Full case study for this project is being prepared. The detailed breakdown — architecture, data, results — will be transmitted here soon.',
+    allProjects: 'ALL PROJECTS',
+  },
 };
 
 const ru: typeof en = {
@@ -341,6 +355,20 @@ items: [
     tagline: 'Собрано из любопытства, кода и слишком большого количества кофе.',
     rights: '© 2026 TOMIRIS.EXE — ВСЕ СИГНАЛЫ ЗАЩИЩЕНЫ',
   },
+  notFound: {
+    label: 'ОШИБКА 404 — СИГНАЛ ПОТЕРЯН',
+    title: 'СТРАНИЦА СБИЛАСЬ С ОРБИТЫ',
+    desc: 'Такой координаты во вселенной нет. Маршрут мог быть перемещён, переименован или вообще не проложен.',
+    returnHome: 'НА ГЛАВНУЮ',
+    reportAnomaly: 'СООБЩИТЬ ОБ АНОМАЛИИ',
+  },
+  projectDetail: {
+    unknownTitle: 'Неизвестный проект.',
+    backToProjects: 'НАЗАД К ПРОЕКТАМ',
+    underConstruction: 'В разработке',
+    underConstructionDesc: 'Подробный разбор этого проекта готовится. Архитектура, данные и результаты появятся здесь вскоре.',
+    allProjects: 'ВСЕ ПРОЕКТЫ',
+  },
 };
 
 const kz: typeof en = {
@@ -478,6 +506,20 @@ items: [
   footer: {
     tagline: 'Қызығушылық, код және тым көп кофе арқылы жасалды.',
     rights: '© 2026 TOMIRIS.EXE — БАРЛЫҚ СИГНАЛДАР ҚОРҒАЛҒАН',
+  },
+  notFound: {
+    label: 'ҚАТЕЛІК 404 — СИГНАЛ ЖОҒАЛДЫ',
+    title: 'БЕТ ОРБИТАДАН ШЫҚТЫ',
+    desc: 'Мұндай координата ғаламда жоқ. Маршрут жылжытылған немесе өзгертілген болуы мүмкін, тіпті мүлде жасалмаған да болуы мүмкін.',
+    returnHome: 'БАСЫҒА ҚАЙТУ',
+    reportAnomaly: 'АНОМАЛИЯ ТУРАЛЫ ХАБАРЛАУ',
+  },
+  projectDetail: {
+    unknownTitle: 'Белгісіз жоба.',
+    backToProjects: 'ЖОБАЛАРҒА ҚАЙТУ',
+    underConstruction: 'Жасалуда',
+    underConstructionDesc: 'Бұл жобаның толық шолуы дайындалуда. Архитектура, деректер мен нәтижелер жақында осында көрсетіледі.',
+    allProjects: 'БАРЛЫҚ ЖОБАЛАР',
   },
 };
 

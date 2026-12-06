@@ -53,7 +53,9 @@ export default function Navbar() {
                 <span key={l} className="flex items-center">
                   {i > 0 && <span className="mx-1 text-cream/30">/</span>}
                   <button
+                    type="button"
                     onClick={() => setLang(l)}
+                    aria-pressed={lang === l}
                     className={`uppercase transition-colors duration-200 ${
                       lang === l ? 'text-lime underline underline-offset-4' : 'text-cream/50 hover:text-cream'
                     }`}
@@ -65,9 +67,11 @@ export default function Navbar() {
             </div>
 
             <button
+              type="button"
               className="text-cream lg:hidden"
               onClick={() => setOpen(!open)}
               aria-label="Toggle menu"
+              aria-expanded={open}
             >
               {open ? <X size={22} /> : <Menu size={22} />}
             </button>
